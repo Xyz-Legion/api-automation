@@ -1,0 +1,10 @@
+{
+  "description": "Invalid descrption for login",
+  "summary": "Login",
+  "operationId": "login",
+  "method": "post",
+  "path": "/auth/login",
+  "query": null,
+  "accepts": "LoginRequest",
+  "tests": []
+}

@@ -1,0 +1,6 @@
+{
+  "baseurl": "http://127.0.0.1:8000",
+  "authprotocol": "baseauth",
+  "user": "admin",
+  "password": "admin"
+}

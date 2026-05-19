@@ -1,0 +1,145 @@
+{
+  "description": "Invalid descrption for getAllPets",
+  "summary": "Get All Pets",
+  "operationId": "getAllPets",
+  "method": "get",
+  "path": "/pet",
+  "query": [
+    {
+      "name": "id",
+      "type": "unknown",
+      "description": "Filter by Pet ID (Optional)"
+    },
+    {
+      "name": "name",
+      "type": "unknown",
+      "description": "Filter by Pet Name (Optional, partial match)"
+    },
+    {
+      "name": "category.name",
+      "type": "unknown",
+      "description": "Filter by Category Name (Optional)"
+    },
+    {
+      "name": "tag.name",
+      "type": "unknown",
+      "description": "Filter by Tag Name (Optional)"
+    },
+    {
+      "name": "status",
+      "type": "unknown",
+      "description": "Filter by Pet Status (Optional)"
+    },
+    {
+      "name": "limit",
+      "type": "integer",
+      "description": "Number of records to return"
+    },
+    {
+      "name": "offset",
+      "type": "integer",
+      "description": "Number of records to skip"
+    }
+  ],
+  "accepts": null,
+  "tests": [
+    {
+      "tags": [
+        "sunny",
+        "smoke"
+      ],
+      "description": "get all pets",
+      "request": {
+        "query": {}
+      },
+      "response": {
+        "statuscode": 200
+      }
+    },
+    {
+      "tags": [
+        "sunny"
+      ],
+      "description": "get pet by id",
+      "request": {
+        "query": {
+          "id": 1
+        }
+      },
+      "response": {
+        "statuscode": 200,
+        "body": [
+          {
+            "id": 1
+          }
+        ]
+      }
+    },
+    {
+      "tags": [
+        "sunny"
+      ],
+      "description": "get pets by name",
+      "request": {
+        "query": {
+          "name": "Luna"
+        }
+      },
+      "response": {
+        "statuscode": 200,
+        "body": [
+          {
+            "name": "Luna"
+          }
+        ]
+      }
+    },
+    {
+      "tags": [
+        "sunny"
+      ],
+      "description": "get pets with partial results",
+      "request": {
+        "query": {
+          "limit": 1,
+          "offset": 0
+        }
+      },
+      "response": {
+        "statuscode": 206,
+        "headers": {
+          "content-range": "items 0-0/2"
+        }
+      }
+    },
+    {
+      "tags": [
+        "sunny"
+      ],
+      "description": "get pets by unknown name",
+      "request": {
+        "query": {
+          "name": "foo"
+        }
+      },
+      "response": {
+        "statuscode": 200,
+        "body": []
+      }
+    },
+    {
+      "tags": [
+        "cloudy"
+      ],
+      "description": "get pets with offset greater than total count",
+      "request": {
+        "query": {
+          "offset": 100
+        }
+      },
+      "response": {
+        "statuscode": 416
+      }
+    }
+  ]
+}

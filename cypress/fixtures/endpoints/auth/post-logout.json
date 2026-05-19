@@ -1,0 +1,10 @@
+{
+  "description": "Invalid descrption for logout",
+  "summary": "Logout",
+  "operationId": "logout",
+  "method": "post",
+  "path": "/auth/logout",
+  "query": null,
+  "accepts": null,
+  "tests": []
+}

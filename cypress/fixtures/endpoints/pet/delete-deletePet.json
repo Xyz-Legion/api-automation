@@ -1,0 +1,40 @@
+{
+  "description": "Invalid descrption for deletePet",
+  "summary": "Delete Pet",
+  "operationId": "deletePet",
+  "method": "delete",
+  "path": "/pet/{petId}",
+  "query": null,
+  "accepts": null,
+  "tests": [
+    {
+      "tags": [
+        "sunny",
+        "smoke"
+      ],
+      "description": "remove a pet",
+      "request": {
+        "path": {
+          "petId": 1
+        }
+      },
+      "response": {
+        "statuscode": 200
+      }
+    },
+    {
+      "tags": [
+        "cloudy"
+      ],
+      "description": "pet not found",
+      "request": {
+        "path": {
+          "petId": 9999
+        }
+      },
+      "response": {
+        "statuscode": 404
+      }
+    }
+  ]
+}

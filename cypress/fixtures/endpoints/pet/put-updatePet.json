@@ -1,0 +1,117 @@
+{
+  "description": "Invalid descrption for updatePet",
+  "summary": "Update Pet",
+  "operationId": "updatePet",
+  "method": "put",
+  "path": "/pet",
+  "query": null,
+  "accepts": "Pet",
+  "tests": [
+    {
+      "tags": [
+        "sunny",
+        "smoke"
+      ],
+      "description": "update a pet",
+      "request": {
+        "body": {
+          "id": 1,
+          "name": "duke",
+          "category": {
+            "id": 1,
+            "name": "Dogs"
+          },
+          "photoUrls": [
+            "http://example.com/photo1.jpg"
+          ],
+          "tags": [
+            {
+              "id": 1,
+              "name": "Friendly"
+            }
+          ],
+          "status": "available"
+        }
+      },
+      "response": {
+        "statuscode": 200,
+        "body": {
+          "id": 1,
+          "name": "duke",
+          "category": {
+            "id": 1,
+            "name": "Dogs"
+          },
+          "photoUrls": [
+            "http://example.com/photo1.jpg"
+          ],
+          "tags": [
+            {
+              "id": 1,
+              "name": "Friendly"
+            }
+          ],
+          "status": "available"
+        }
+      }
+    },
+    {
+      "tags": [
+        "cloudy"
+      ],
+      "description": "update a pet by invalid id",
+      "request": {
+        "body": {
+          "id": 20,
+          "name": "Luna",
+          "category": {
+            "id": 2,
+            "name": "Cats"
+          },
+          "photoUrls": [
+            "http://example.com/photo2.jpg"
+          ],
+          "tags": [
+            {
+              "id": 2,
+              "name": "Cute"
+            }
+          ],
+          "status": "available"
+        }
+      },
+      "response": {
+        "statuscode": 404
+      }
+    },
+    {
+      "tags": [
+        "cloudy"
+      ],
+      "description": "update a pet with invaid body",
+      "request": {
+        "body": {
+          "foo": 2,
+          "name": "Luna",
+          "category": {
+            "id": 2,
+            "name": "Cats"
+          },
+          "photoUrls": [
+            "http://example.com/photo2.jpg"
+          ],
+          "tags": [
+            {
+              "id": 2,
+              "name": "Cute"
+            }
+          ],
+          "status": "available"
+        }
+      },
+      "response": {
+        "statuscode": 422
+      }
+    }
+  ]
+}

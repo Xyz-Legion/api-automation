@@ -1,0 +1,43 @@
+{
+  "description": "Invalid descrption for getPetById",
+  "summary": "Get Pet By Id",
+  "operationId": "getPetById",
+  "method": "get",
+  "path": "/pet/{petId}",
+  "query": null,
+  "accepts": null,
+  "tests": [
+    {
+      "tags": [
+        "sunny",
+        "smoke"
+      ],
+      "description": "get a pet by id",
+      "request": {
+        "path": {
+          "petId": 1
+        }
+      },
+      "response": {
+        "statuscode": 200,
+        "body": {
+          "id": 1
+        }
+      }
+    },
+    {
+      "tags": [
+        "cloudy"
+      ],
+      "description": "get a pet by invalid id",
+      "request": {
+        "path": {
+          "petId": 9999
+        }
+      },
+      "response": {
+        "statuscode": 404
+      }
+    }
+  ]
+}

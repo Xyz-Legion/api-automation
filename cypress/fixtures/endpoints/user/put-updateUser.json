@@ -1,0 +1,10 @@
+{
+  "description": "Invalid descrption for updateUser",
+  "summary": "Update User",
+  "operationId": "updateUser",
+  "method": "put",
+  "path": "/user/{username}",
+  "query": null,
+  "accepts": "UserUpdate",
+  "tests": []
+}

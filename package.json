@@ -1,0 +1,28 @@
+{
+  "dependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^24.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "axios": "^1.16.1",
+    "cypress": "^15.15.0",
+    "lodash": "^4.18.1",
+    "multiple-cucumber-html-reporter": "^3.10.0",
+    "path": "^0.12.7",
+    "typescript": "^6.0.3",
+    "winston": "^3.19.0",
+    "yargs": "^18.0.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "json": {
+      "enabled": true,
+      "output": "reports/cucumber-report.json"
+    }
+  },
+  "scripts": {
+    "api-fetch": "npx tsx scripts/api-fetch.ts",
+    "data-builder": "npx tsx scripts/endpoint-data-builder.ts",
+    "report": "npx tsx cucumber-html-report.js"
+  },
+  "devDependencies": {
+    "tsx": "^4.22.1"
+  }
+}

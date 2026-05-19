@@ -1,0 +1,10 @@
+{
+  "description": "Invalid descrption for createUser",
+  "summary": "Create User",
+  "operationId": "createUser",
+  "method": "post",
+  "path": "/user",
+  "query": null,
+  "accepts": "User",
+  "tests": []
+}

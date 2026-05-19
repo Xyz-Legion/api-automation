@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    // "moduleResolution": "nodenext",
+    "module": "nodenext",
+    "esModuleInterop": true,
+    "target": "ES2021",
+    "lib": [
+      "ES2021",
+      "DOM"
+    ],
+    "types": [
+      "cypress",
+      "node"
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@config": ["config/index.ts"],
+      "@demo-openapi": ["api/demo/openapi.json"],
+      "@helpers/*": ["cypress/helpers/*"],
+      "@support/*": ["cypress/support/*"],
+      "@badeball/cypress-cucumber-preprocessor/*": ["node_modules/@badeball/cypress-cucumber-preprocessor/dist/subpath-entrypoints/*"]
+    }
+  },
+  "include": [
+    "**/*.ts"
+  ]
+}

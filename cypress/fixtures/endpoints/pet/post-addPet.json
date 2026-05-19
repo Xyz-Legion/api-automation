@@ -1,0 +1,150 @@
+{
+  "description": "Invalid descrption for addPet",
+  "summary": "Add Pet",
+  "operationId": "addPet",
+  "method": "post",
+  "path": "/pet",
+  "query": null,
+  "accepts": "Pet",
+  "tests": [
+    {
+      "tags": [
+        "sunny",
+        "smoke"
+      ],
+      "description": "add a new pet",
+      "request": {
+        "body": {
+          "id": 1,
+          "name": "doggie",
+          "category": {
+            "id": 1,
+            "name": "Dogs"
+          },
+          "photoUrls": [
+            "http://example.com/photo1.jpg"
+          ],
+          "tags": [
+            {
+              "id": 1,
+              "name": "Friendly"
+            }
+          ],
+          "status": "available"
+        }
+      },
+      "response": {
+        "statuscode": 201,
+        "headers": {
+          "location": "http://127.0.0.1:8000/pet/1"
+        },
+        "body": {
+          "id": 1,
+          "name": "doggie",
+          "category": {
+            "id": 1,
+            "name": "Dogs"
+          },
+          "photoUrls": [
+            "http://example.com/photo1.jpg"
+          ],
+          "tags": [
+            {
+              "id": 1,
+              "name": "Friendly"
+            }
+          ],
+          "status": "available"
+        }
+      }
+    },
+    {
+      "tags": [
+        "sunny",
+        "smoke"
+      ],
+      "description": "add another new pet",
+      "request": {
+        "body": {
+          "id": 2,
+          "name": "Luna",
+          "category": {
+            "id": 2,
+            "name": "Cats"
+          },
+          "photoUrls": [
+            "http://example.com/photo2.jpg"
+          ],
+          "tags": [
+            {
+              "id": 2,
+              "name": "Cute"
+            }
+          ],
+          "status": "available"
+        }
+      },
+      "response": {
+        "statuscode": 201
+      }
+    },
+    {
+      "tags": [
+        "cloudy"
+      ],
+      "description": "add a pet with duplicate id",
+      "request": {
+        "body": {
+          "id": 2,
+          "name": "Luna",
+          "category": {
+            "id": 2,
+            "name": "Cats"
+          },
+          "photoUrls": [
+            "http://example.com/photo2.jpg"
+          ],
+          "tags": [
+            {
+              "id": 2,
+              "name": "Cute"
+            }
+          ],
+          "status": "available"
+        }
+      },
+      "response": {
+        "statuscode": 400
+      }
+    },
+    {
+      "tags": [
+        "cloudy"
+      ],
+      "description": "add a pet with invaid body",
+      "request": {
+        "body": {
+          "foo": 2,
+          "name": "Luna",
+          "category": {
+            "id": 2,
+            "name": "Cats"
+          },
+          "photoUrls": [
+            "http://example.com/photo2.jpg"
+          ],
+          "tags": [
+            {
+              "id": 2,
+              "name": "Cute"
+            }
+          ],
+          "status": "available"
+        }
+      },
+      "response": {
+        "statuscode": 422
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "description": "Invalid descrption for findPetsByStatus",
+  "summary": "Find Pets By Status",
+  "operationId": "findPetsByStatus",
+  "method": "get",
+  "path": "/pet/findByStatus",
+  "query": [
+    {
+      "name": "status",
+      "type": "array",
+      "required": true,
+      "description": "Filter pets by one or multiple statuses"
+    }
+  ],
+  "accepts": null,
+  "tests": [
+    {
+      "tags": [
+        "sunny",
+        "smoke"
+      ],
+      "description": "get all available pets",
+      "request": {
+        "query": {
+          "status": [
+            "available"
+          ]
+        }
+      },
+      "response": {
+        "statuscode": 200,
+        "body": [
+          {
+            "status": "available"
+          }
+        ]
+      }
+    },
+    {
+      "tags": [
+        "sunny"
+      ],
+      "description": "no pet found for the specified status",
+      "request": {
+        "query": {
+          "status": [
+            "sold"
+          ]
+        }
+      },
+      "response": {
+        "statuscode": 200,
+        "body": []
+      }
+    },
+    {
+      "tags": [
+        "cloudy"
+      ],
+      "description": "get pets with an invalid status",
+      "request": {
+        "query": {
+          "status": [
+            "foo"
+          ]
+        }
+      },
+      "response": {
+        "statuscode": 422
+      }
+    }
+  ]
+}
